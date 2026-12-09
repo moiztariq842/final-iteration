@@ -1,0 +1,107 @@
+package edu.persianlearningapp.dataaccesslayer;
+
+import edu.persianlearningapp.dto.ChapterDTO;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * MySQL implementation of IChapterDAO (UC-01).
+ * Contains only SQL - all validation happens in ChapterBO.
+ * Every SQLException is wrapped in a DALException so SQL never leaves this class.
+ */
+public class MySQLChapterDAO implements IChapterDAO {
+
+    private static final String INSERT = "INSERT INTO chapters (id, title) VALUES (?, ?)";
+    private static final String SELECT_ALL = "SELECT id, title FROM chapters ORDER BY created_at, id";
+    private static final String SELECT_BY_ID = "SELECT id, title FROM chapters WHERE id = ?";
+    private static final String UPDATE = "UPDATE chapters SET title = ? WHERE id = ?";
+    private static final String DELETE = "DELETE FROM chapters WHERE id = ?";
+
+    private final DatabaseConnection database;
+
+    public MySQLChapterDAO(DatabaseConnection database) {
+        this.database = database;
+    }
+
+    @Override
+    public void addChapter(ChapterDTO chapter) throws DALException {
+        try {
+            Connection conn = database.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(INSERT)) {
+                ps.setString(1, chapter.getId());
+                ps.setString(2, chapter.getTitle());
+                ps.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new DALException("Could not insert chapter " + chapter.getId(), e);
+        }
+    }
+
+    @Override
+    public List<ChapterDTO> getAllChapters() throws DALException {
+        List<ChapterDTO> chapters = new ArrayList<ChapterDTO>();
+        try {
+            Connection conn = database.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(SELECT_ALL);
+                 ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    chapters.add(toChapter(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DALException("Could not load chapters", e);
+        }
+        return chapters;
+    }
+
+    @Override
+    public ChapterDTO getChapterById(String chapterId) throws DALException {
+        try {
+            Connection conn = database.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(SELECT_BY_ID)) {
+                ps.setString(1, chapterId);
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next() ? toChapter(rs) : null;
+                }
+            }
+        } catch (SQLException e) {
+            throw new DALException("Could not load chapter " + chapterId, e);
+        }
+    }
+
+    @Override
+    public boolean updateChapter(ChapterDTO chapter) throws DALException {
+        try {
+            Connection conn = database.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(UPDATE)) {
+                ps.setString(1, chapter.getTitle());
+                ps.setString(2, chapter.getId());
+                return ps.executeUpdate() > 0;
+            }
+        } catch (SQLException e) {
+            throw new DALException("Could not update chapter " + chapter.getId(), e);
+        }
+    }
+
+    @Override
+    public boolean deleteChapter(String chapterId) throws DALException {
+        try {
+            Connection conn = database.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
+                ps.setString(1, chapterId);
+                return ps.executeUpdate() > 0;
+            }
+        } catch (SQLException e) {
+            throw new DALException("Could not delete chapter " + chapterId, e);
+        }
+    }
+
+    private ChapterDTO toChapter(ResultSet rs) throws SQLException {
+        return new ChapterDTO(rs.getString("id"), rs.getString("title"));
+    }
+}

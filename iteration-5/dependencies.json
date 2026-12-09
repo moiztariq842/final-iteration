@@ -1,0 +1,49 @@
+{
+  "innoSetup": {
+    "version": "7.1.1",
+    "url": "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe",
+    "sha256": "8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0"
+  },
+  "dependencies": [
+    {
+      "id": "jre",
+      "version": "21.0.13.1+2",
+      "file": "temurin-jre.zip",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+      "algorithm": "SHA256",
+      "hash": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+    },
+    {
+      "id": "mysql",
+      "version": "8.4.13.1",
+      "file": "mysql-8.4.13.1-winx64.zip",
+      "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
+      "algorithm": "SHA256",
+      "hash": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382"
+    },
+    {
+      "id": "vc",
+      "file": "vc_redist.x64.exe",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/abe25094-a33b-4d5d-8ada-f9e2e1bdd7a0/7ACA0477C32519E54D888102ECF02495C8C05F83D61858A73BF75958DDC29835/VC_redist.x64.exe",
+      "algorithm": "SHA256",
+      "hash": "7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835"
+    }
+  ],
+  "sourceArchives": [
+    {
+      "file": "OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz",
+      "hash": "427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c"
+    },
+    {
+      "file": "mysql-8.4.13.1.tar.gz",
+      "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1.tar.gz",
+      "hash": "e4b78afe83375e672f674662725049e17db17db2fb18060c64933e54e1ec6502"
+    },
+    {
+      "file": "mysql-connector-j-8.3.0-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0-sources.jar",
+      "hash": "982231796d3284c6c7f5cc4cf7c14820df2deed4a15c7ea7f0f26fd6edbee83e"
+    }
+  ]
+}

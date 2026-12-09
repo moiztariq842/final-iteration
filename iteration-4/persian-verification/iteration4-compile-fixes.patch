@@ -1,0 +1,65 @@
+diff -ruN a/persian-client/src/main/java/edu/persianlearningapp/presentationlayer/ResponseEditorFactory.java b/persian-client/src/main/java/edu/persianlearningapp/presentationlayer/ResponseEditorFactory.java
+--- a/persian-client/src/main/java/edu/persianlearningapp/presentationlayer/ResponseEditorFactory.java	2026-12-05 11:40:26.536288099 +0000
++++ b/persian-client/src/main/java/edu/persianlearningapp/presentationlayer/ResponseEditorFactory.java	2026-12-05 11:40:26.537277654 +0000
+@@ -27,18 +27,16 @@
+     private final Map<ExerciseType, Creator> creators = new EnumMap<ExerciseType, Creator>(ExerciseType.class);
+ 
+     ResponseEditorFactory() {
+-        creators.put(ExerciseType.MULTIPLE_CHOICE,
+-                q -> new ChoiceResponseEditor((MultipleChoiceQuestionDTO) q));
+-        creators.put(ExerciseType.VOCABULARY_MATCHING,
+-                q -> new MatchingResponseEditor((VocabularyMatchingQuestionDTO) q));
++        creators.put(ExerciseType.MULTIPLE_CHOICE, q -> new ChoiceResponseEditor(q));
++        creators.put(ExerciseType.VOCABULARY_MATCHING, q -> new MatchingResponseEditor(q));
+         creators.put(ExerciseType.SENTENCE_COMPLETION,
+-                q -> new TextResponseEditor(q.getId(), ((SentenceCompletionQuestionDTO) q).getSentence(),
++                q -> new TextResponseEditor(q.getId(), q.getBodyText(),
+                         "خالی جگہ کے لیے لفظ لکھیں — Type the missing word(s)", 1));
+         creators.put(ExerciseType.TRANSLATION,
+-                q -> new TextResponseEditor(q.getId(), ((TranslationQuestionDTO) q).getSourceText(),
++                q -> new TextResponseEditor(q.getId(), q.getBodyText(),
+                         "آپ کا ترجمہ — Your translation", 3));
+         creators.put(ExerciseType.PERSIAN_TYPING,
+-                q -> new TextResponseEditor(((PersianTypingQuestionDTO) q).getId(), null,
++                q -> new TextResponseEditor(q.getId(), null,
+                         "فارسی میں لکھیں — Type your answer in Persian", 2));
+     }
+ 
+diff -ruN a/persian-server/src/test/java/edu/persianlearningapp/businesslayer/ExerciseConfigurationBOTest.java b/persian-server/src/test/java/edu/persianlearningapp/businesslayer/ExerciseConfigurationBOTest.java
+--- a/persian-server/src/test/java/edu/persianlearningapp/businesslayer/ExerciseConfigurationBOTest.java	2026-12-05 11:40:26.545216557 +0000
++++ b/persian-server/src/test/java/edu/persianlearningapp/businesslayer/ExerciseConfigurationBOTest.java	2026-12-05 11:40:26.546108124 +0000
+@@ -12,10 +12,10 @@
+ import java.util.Collections;
+ import java.util.List;
+ 
+-import static edu.persianlearningapp.dataaccesslayer.ExerciseType.MULTIPLE_CHOICE;
+-import static edu.persianlearningapp.dataaccesslayer.ExerciseType.SENTENCE_COMPLETION;
+-import static edu.persianlearningapp.dataaccesslayer.ExerciseType.TRANSLATION;
+-import static edu.persianlearningapp.dataaccesslayer.ExerciseType.VOCABULARY_MATCHING;
++import static edu.persianlearningapp.dto.ExerciseType.MULTIPLE_CHOICE;
++import static edu.persianlearningapp.dto.ExerciseType.SENTENCE_COMPLETION;
++import static edu.persianlearningapp.dto.ExerciseType.TRANSLATION;
++import static edu.persianlearningapp.dto.ExerciseType.VOCABULARY_MATCHING;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+diff -ruN a/persian-server/src/test/java/edu/persianlearningapp/businesslayer/StructureBOTest.java b/persian-server/src/test/java/edu/persianlearningapp/businesslayer/StructureBOTest.java
+--- a/persian-server/src/test/java/edu/persianlearningapp/businesslayer/StructureBOTest.java	2026-12-05 11:40:26.540798938 +0000
++++ b/persian-server/src/test/java/edu/persianlearningapp/businesslayer/StructureBOTest.java	2026-12-05 11:40:26.541776215 +0000
+@@ -14,11 +14,11 @@
+ import java.util.Collections;
+ import java.util.List;
+ 
+-import static edu.persianlearningapp.dataaccesslayer.ComponentType.EXAMPLES;
+-import static edu.persianlearningapp.dataaccesslayer.ComponentType.GLOSSARY;
+-import static edu.persianlearningapp.dataaccesslayer.ComponentType.GRAMMAR_NOTE;
+-import static edu.persianlearningapp.dataaccesslayer.ComponentType.LEARNING_OBJECTIVES;
+-import static edu.persianlearningapp.dataaccesslayer.ComponentType.PERSIAN_DIALOGUE;
++import static edu.persianlearningapp.dto.ComponentType.EXAMPLES;
++import static edu.persianlearningapp.dto.ComponentType.GLOSSARY;
++import static edu.persianlearningapp.dto.ComponentType.GRAMMAR_NOTE;
++import static edu.persianlearningapp.dto.ComponentType.LEARNING_OBJECTIVES;
++import static edu.persianlearningapp.dto.ComponentType.PERSIAN_DIALOGUE;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertNull;
+ import static org.junit.jupiter.api.Assertions.assertThrows;

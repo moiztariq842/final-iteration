@@ -1,0 +1,23 @@
+# Documentation folder (as requested)
+documentation/
+
+# Build artifacts & runtime database
+bin/
+*.class
+*.db
+*.db-journal
+persian_app.db
+db.properties
+
+# IDE & Editor settings
+.idea/
+*.iml
+.vscode/
+.eclipse/
+.DS_Store
+Thumbs.db
+
+bin-test/
+sources.txt
+test_sources.txt
+iteration-4/persian-verification/build/ 
