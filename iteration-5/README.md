@@ -28,6 +28,18 @@ The build compiles the standalone app and the Iteration 4 modules from source, r
 
 The installer is interactive by default. For VM testing, use `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="C:\path\setup.log"` and the applicable `/DbPort=`, `/HostName=`, `/RegistryPort=`, `/ServicePort=`, `/ServiceName=`, and `/TASKS=lan` options. PowerShell settings errors appear in the Inno Setup log. The Java server writes logs under **%ProgramData%\PersianLearning\Server\logs**. A failed, unfinished first database initialization is retained in an `unfinished-*` directory for diagnosis.
 
+## Installer verification on 11 December 2026
+
+All three installers matched the SHA-256 checksums in the distribution and exited successfully on one Windows 11 x64 PC.
+
+| Edition | Verified with the installed application |
+| --- | --- |
+| Desktop | The main window opened. The app's data access layer saved a temporary Persian chapter to MySQL, read it back, and deleted it. |
+| Server | The bundled MySQL service ran, and the server reported **Server ready** on the default localhost configuration. |
+| Client | The main window opened. Through the installed client libraries, the end-to-end test connected to `localhost:1099`, created a chapter and a multiple-choice exercise, submitted correct and incorrect answers, received scores of 100 and 0, and deleted the test chapter. |
+
+The source build also passed 871 automated tests (477 Desktop, 372 Server, and 22 RMI). The two-computer LAN check remains open.
+
 ## Demo checklist
 
 - [ ] On clean Windows machines, install all three setups with internet access disabled. Open the Desktop and Client shortcuts as a standard user.
